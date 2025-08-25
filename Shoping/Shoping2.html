@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Fashion Website - Gender Selection">
+<title>HE - Gender Selection</title>
+<style>
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: #FFF7F6;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.gender-screen {
+  text-align: center;
+  padding: 40px;
+  border-radius: 15px;
+  background: linear-gradient(to bottom, #FCE8EC, #FFF7F6);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 320px;
+}
+
+.gender-screen h1 {
+  font-size: 48px;
+  color: #C84B6D;
+  margin-bottom: 20px;
+}
+
+.gender-screen p {
+  font-size: 18px;
+  color: #C84B6D;
+  margin-bottom: 30px;
+}
+
+.gender-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.gender-buttons button {
+  padding: 12px 24px;
+  background: #FFF0F3;
+  color: #C84B6D;
+  border: 2px solid #C84B6D;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.gender-buttons button:hover {
+  background: #C84B6D;
+  color: #FFF;
+  transform: translateY(-2px);
+}
+
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+.back-button button {
+  background: #E29587;
+  border: none;
+  color: white;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.back-button button:hover {
+  transform: rotate(-15deg);
+}
+</style>
+</head>
+<body>
+
+<div class="gender-screen">
+    <img src="Figma_logo.png" alt="Figma_logo.png" height="250px" width="250px">
+    <p>Choose where to start.</p>
+    <div class="gender-buttons">
+        <button onclick="chooseGender('male')">Male</button>
+        <button onclick="chooseGender('female')">Female</button>
+    </div>
+    <div class="back-button">
+        <button onclick="window.location.href='new.html'">←</button>
+    </div>
+</div>
+
+<script>
+function chooseGender(gender) {
+    if (gender === 'female') {
+        window.location.href = 'Shoping3.html'; // رابط صفحة الأنثى
+    } else if (gender === 'male') {
+        window.location.href = 'Shoping6.html'; // رابط صفحة الذكر
+    }
+}
+</script>
+
+</body>
+</html>

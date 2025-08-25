@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Watches</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #FFF8F8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+}
+
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+.back-button button {
+  background: #008CFF;
+  border: none;
+  color: white;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #008CFF;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.item:hover {
+  transform: scale(1.03);
+}
+
+.item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.nav { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; padding: 10px 0; background: #FFF; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="back-button">
+    <button onclick="window.location.href='Shoping6.html'">←</button>
+  </div>
+
+  <div class="title">Winter Style</div>
+
+  <div class="grid">
+    <div class="item" onclick="window.location.href='Ditels.html'">
+      <img src="🕷️.jpeg" alt="Watch 1">
+    </div>
+    <div class="item" onclick="window.location.href='watch2.html'">
+      <img src="Winter Wear for Men.jpeg" alt="Watch 2">
+    </div>
+    <div class="item" onclick="window.location.href='Ditels1.html'">
+      <img src="man.jpeg" alt="Watch 3">
+    </div>
+    <div class="item" onclick="window.location.href='watch4.html'">
+      <img src="download.jpeg" alt="Watch 4">
+    </div>
+    <div class="item" onclick="window.location.href='watch5.html'">
+      <img src="download (1).jpeg" alt="Watch 5">
+    </div>
+    <div class="item" onclick="window.location.href='watch6.html'">
+      <img src="download (2).jpeg" alt="Watch 6">
+    </div>
+    <div class="item" onclick="window.location.href='watch7.html'">
+      <img src="download (3).jpeg" alt="Watch 7">
+    </div>
+    <div class="item" onclick="window.location.href='watch8.html'">
+      <img src="winter.jpeg" alt="Watch 8">
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <button onclick="window.location.href='Shoping6.html'">←</button>
+  <button>🏠</button>
+  <button onclick="window.location.href='care.html'">🛒</button>
+  <button onclick="window.location.href='Shoping7.html'">👤</button>
+</div>
+
+</body>
+</html>

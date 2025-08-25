@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athlete Outfit</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #FFF7F6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  width: 360px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #FFF0F3;
+  position: relative;
+  box-sizing: border-box;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.top-icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-image {
+  display: block;
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+  margin: 20px auto;
+  border-radius: 12px;
+}
+.details {
+  text-align: center;
+}
+.details .name-price {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 18px;
+  color: #C84B6D;
+}
+.details .price {
+  color: #E29587;
+}
+.options {
+  margin: 20px 0;
+}
+.options .label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-align: left;
+  color: #C84B6D;
+}
+.sizes, .colors {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+.size {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #C84B6D;
+  border-radius: 50%;
+  line-height: 35px;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  transition: 0.2s;
+  color: #C84B6D;
+}
+.size:hover, .size.active {
+  background: #E29587;
+  color: white;
+}
+.color {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
+}
+.color.active {
+  border-color: #C84B6D;
+}
+.add-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 20px;
+  background-color: #C84B6D;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.add-btn:hover {
+  background-color: #B54B68;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-icons">
+    <button onclick="window.location.href='Athlete.html'" style="color:#C84B6D;">←</button>
+  </div>
+
+  <img src="Gym Essentials.jpg" alt="Athlete" class="product-image">
+ <div class="details">
+    <div class="name-price">
+      <div>Athlete</div>
+      <div class="price">$20</div>
+    </div>
+
+    <div class="options">
+      <div class="label">Size</div>
+      <div class="sizes">
+        <div class="size">S</div>
+        <div class="size">M</div>
+        <div class="size">L</div>
+        <div class="size">XL</div>
+      </div>
+    </div>
+
+    <div class="options">
+      <div class="label">Color</div>
+      <div class="colors">
+        <div class="color" style="background:black;" data-color="Black"></div>
+        <div class="color" style="background:gray;" data-color="Gray"></div>
+        <div class="color" style="background:blue;" data-color="Blue"></div>
+        <div class="color" style="background:pink;" data-color="Pink"></div>
+        <div class="color" style="background:white; border:1px solid #ccc;" data-color="White"></div>
+        <div class="color" style="background:rgb(107, 62, 0);" data-color="Yellow"></div>
+      </div>
+    </div>
+
+    <button class="add-btn" onclick="addToCart()">Add To Cart</button>
+  </div>
+</div>
+
+<script>
+// اختيار الحجم
+document.querySelectorAll('.size').forEach(size => {
+  size.addEventListener('click', () => {
+    document.querySelectorAll('.size').forEach(s => s.classList.remove('active'));
+    size.classList.add('active');
+  });
+});
+
+// اختيار اللون
+document.querySelectorAll('.color').forEach(color => {
+  color.addEventListener('click', () => {
+    document.querySelectorAll('.color').forEach(c => c.classList.remove('active'));
+    color.classList.add('active');
+  });
+});
+
+// عند الضغط على Add to Cart
+function addToCart() {
+  const selectedSize = document.querySelector('.size.active')?.innerText || 'Not selected';
+  const selectedColor = document.querySelector('.color.active')?.getAttribute('data-color') || 'Not selected';
+
+  // الانتقال إلى صفحة cart مع تمرير المعلومات
+  const url = `care.html?size=${encodeURIComponent(selectedSize)}&color=${encodeURIComponent(selectedColor)}`;
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>

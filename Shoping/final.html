@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Done</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #FFF7F6;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  width: 600px;
+  height: 500px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  background: white;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #C84B6D;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #B54B68;
+}
+
+.done-circle {
+  width: 250px;
+  height: 250px;
+  background: #C84B6D;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 40px;
+  margin-bottom: 50px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.thank-you {
+  position: absolute;
+  bottom: 20px;
+  text-align: center;
+  color: #C84B6D;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <button class="back-btn" onclick="goBack()">&#8592;</button>
+  <div class="done-circle">Done</div>
+  <div class="thank-you">Thank you for shopping with us</div>
+</div>
+
+<script>
+function goBack() {
+  history.back();
+}
+</script>
+
+</body>
+</html>

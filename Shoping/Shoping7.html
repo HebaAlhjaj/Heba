@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Profile</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: #FFF7F6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.profile-card {
+  background-color: #fff;
+  width: 320px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.profile-card h2 {
+  text-align: center;
+  color: #C84B6D;
+  margin-bottom: 5px;
+}
+
+.profile-card h3 {
+  text-align: center;
+  color: #E29587;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  color: #C84B6D;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: #FFF0F3;
+  color: #C84B6D;
+}
+
+button {
+  width: auto;
+  min-width: 100px;
+  padding: 8px 16px;
+  background-color: #C84B6D;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 15px auto 0 auto;
+  display: block;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #B54B68;
+}
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 0;
+  background: #FFF0F3;
+  box-shadow: 0 -6px 5px rgba(0,0,0,0.1);
+}
+
+.nav button {
+  font-size: 16px;
+  padding: 4px 8px;
+  min-width: 50px;
+  border-radius: 6px;
+  background: none;
+  border: none;
+  color: #C84B6D;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nav button:hover {
+  transform: translateY(-2px);
+}
+</style>
+</head>
+<body>
+<div class="profile-card">
+  <h2>👤 My profile</h2>
+  <h3>User Information</h3>
+
+  <form id="profileForm">
+    <div class="form-group">
+      <label for="username">User Name:</label>
+      <input type="text" id="username" placeholder="Enter your name" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required />
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Your Phone:</label>
+      <input type="tel" id="phone" placeholder="077XXXXXXX" required />
+    </div>
+
+    <div class="form-group">
+      <label for="currency">The currency:</label>
+      <input type="text" id="currency" value="JD" disabled />
+    </div>
+
+    <div class="form-group">
+      <label for="gender">Gender:</label>
+      <select id="gender" required>
+        <option value="" disabled selected>Choose</option>
+        <option value="female">Female</option>
+        <option value="male">Male</option>
+      </select>
+    </div>
+
+    <button type="submit">Save</button>
+  </form>
+</div>
+
+<div class="nav">
+  <button onclick="window.location.href='Shoping3.html'">🏠</button>
+  <button onclick="window.location.href='care.html'">🛒</button>
+</div>
+
+<script>
+const form = document.getElementById('profileForm');
+const inputs = {
+  username: document.getElementById('username'),
+  email: document.getElementById('email'),
+  phone: document.getElementById('phone'),
+  gender: document.getElementById('gender'),
+};
+
+// تحميل البيانات إذا كانت موجودة
+window.onload = function() {
+  const savedData = JSON.parse(localStorage.getItem('userProfile'));
+  if (savedData) {
+    inputs.username.value = savedData.username || '';
+    inputs.email.value = savedData.email || '';
+    inputs.phone.value = savedData.phone || '';
+    inputs.gender.value = savedData.gender || '';
+  }
+};
+
+// حفظ البيانات عند الضغط على Save
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const userData = {
+    username: inputs.username.value,
+    email: inputs.email.value,
+    phone: inputs.phone.value,
+    gender: inputs.gender.value,
+  };
+
+  localStorage.setItem('userProfile', JSON.stringify(userData));
+  alert('تم حفظ معلوماتك بنجاح!');
+});
+</script>
+
+</body>
+</html>

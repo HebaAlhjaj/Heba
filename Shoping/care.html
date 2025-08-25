@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #FFF7F6;
+  display: flex;
+  justify-content: center;
+  padding: 40px 10px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #FFF;
+  box-sizing: border-box;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #C84B6D;
+  margin-bottom: 20px;
+}
+
+.cart-items {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.cart-item {
+  background: #FFF0F3;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cart-item img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item .info {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #C84B6D;
+}
+
+.cart-item .price {
+  font-weight: bold;
+  color: #E29587;
+  margin-top: 5px;
+}
+
+.remove-btn {
+  background: #E06B8D;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: #B54B68;
+}
+
+.total {
+  text-align: right;
+  margin-top: 20px;
+  font-size: 18px;
+  color: #C84B6D;
+  font-weight: bold;
+}
+
+.back-button {
+  display: block;
+  margin: 20px auto 0;
+  background: #C84B6D;
+  color: #fff;
+  padding: 5px 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  max-width: 150px;
+  transition: background 0.3s ease;
+}
+
+.back-button:hover {
+  background: #E29587;
+}
+
+.top-icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav { 
+   position: fixed; 
+   bottom: 0;
+   width: 100%;
+   display: flex;
+   justify-content: space-around;
+   padding: 10px 0;
+   background: #FFF0F3;
+   box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+.nav button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #C84B6D;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nav button:hover {
+  transform: translateY(-2px);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+   <div class="top-icons">
+    <button onclick="window.location.href='Athlete.html'" style="color:#C84B6D;">←</button>
+  </div>
+  <h1>Your Cart</h1>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="total" id="totalPrice"></div>
+  <a href="final.html" class="back-button">Continue Shopping</a>
+</div>
+
+<div class="nav">
+  <button onclick="window.location.href='Shoping2.html'">←</button>
+  <button>🏠</button>
+  <button onclick="window.location.href='care.html'">🛒</button>
+  <button onclick="window.location.href='Shoping7.html'">👤</button>
+</div>
+
+<script>
+const cartItemsDiv = document.getElementById('cartItems');
+const totalPriceDiv = document.getElementById('totalPrice');
+
+function getParams() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    name: params.get('name') || 'New Item',
+    size: params.get('size') || 'Not selected',
+    color: params.get('color') || 'Not selected',
+    image: params.get('image') || 'placeholder.jpg',
+    price: parseFloat(params.get('price')) || 20
+  };
+}
+
+// simulate previous items
+let cart = [
+  { name: 'Sweater', size: 'M', color: 'Blue', image: 'man.jpeg', price: 10 }
+];
+
+const currentItem = getParams();
+if (currentItem.size !== 'Not selected' || currentItem.color !== 'Not selected') {
+  cart.push(currentItem);
+}
+
+function renderCart() {
+  cartItemsDiv.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    total += item.price;
+
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <img src="${item.image}" alt="${item.name}">
+      <div class="info">
+        <strong>${item.name}</strong><br>
+        Size: ${item.size} <br>
+        Color: ${item.color} <br>
+        <span class="price">$${item.price.toFixed(2)}</span>
+      </div>
+      <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+    `;
+    cartItemsDiv.appendChild(div);
+  });
+
+  totalPriceDiv.textContent = `Total: $${total.toFixed(2)}`;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+renderCart();
+</script>
+
+</body>
+</html>
